@@ -1173,3 +1173,24 @@ body.oscuro .separador-oficial {
         font-size: .65rem;
     }
 }
+
+/* ===========================
+   ANIMACIÓN DESBLOQUEO
+=========================== */
+@keyframes desbloqueada {
+    0%{
+        transform: scale(0.9);
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+    40%{
+        transform: scale(1.08);
+        box-shadow: 0 0 18px rgba(13,194,201,.45);
+    }
+    100%{
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+}
+.ramo.desbloqueada{
+    animation: desbloqueada .55s ease;
+}
