@@ -1,0 +1,2723 @@
+/* ===========================
+   GENERAL
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background: linear-gradient(
+        180deg,
+        #b4edf1 0%,
+        #e5fafb 100%
+    );
+    color: #00474a;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 2.2rem;
+    color: #137c80;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #47777a;
+    font-size: .9rem;
+    margin-bottom: 25px;
+}
+
+
+/* ===========================
+   PROGRESO
+=========================== */
+.progreso {
+    width: 450px;
+    max-width: 90%;
+    margin: auto;
+}
+
+.barra {
+    width: 100%;
+    height: 13px;
+    background: rgba(255,255,255,.7);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,.1);
+}
+
+#barra-progreso {
+    width: 0%;
+    height: 100%;
+    background:
+        linear-gradient(
+            90deg,
+            #0dc2c9,
+            #19dad1
+        );
+    border-radius: 20px;
+    transition:
+        width .5s ease,
+        background .5s ease;
+}
+
+body.oscuro #barra-progreso {
+    background:
+        linear-gradient(
+            90deg,
+            #087f83,
+            #19c7bc
+        );
+}
+
+#barra-progreso.completa {
+    background:
+        linear-gradient(
+            90deg,
+            #ffd54f,
+            #ffb300
+        );
+}
+
+
+
+#texto-progreso {
+    margin-top: 10px;
+    font-weight: 700;
+    color:#176d70;
+    font-size:.9rem;
+}
+
+
+/* ===========================
+   MALLA
+=========================== */
+.malla-grid {
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    padding-bottom:20px;
+}
+
+.columna-año {
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.malla-grid::-webkit-scrollbar {
+    height:8px;
+}
+a
+.malla-grid::-webkit-scrollbar-thumb {
+    background:#82dfe2;
+    border-radius:20px;
+}
+
+
+/* ===========================
+   COLUMNAS
+=========================== */
+.semestre {
+    min-width:225px;
+    background:
+        rgba(255,255,255,.45);
+    backdrop-filter: blur(8px);
+    border-radius:18px;
+    padding:18px;
+    border:
+        1px solid rgba(255,255,255,.6);
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.08);
+    transition:.25s;
+}
+
+.semestre:hover {
+    transform:translateY(-3px);
+}
+
+.semestre h2 {
+    text-align:center;
+    color:#116d70;
+    font-size:1.05rem;
+    margin-bottom:15px;
+}
+
+.semestre h3 {
+    color:#208488;
+    font-size:.85rem;
+    margin-top:15px;
+    margin-bottom:9px;
+    border-bottom:
+        1px solid rgba(0,0,0,.08);
+    padding-bottom:5px;
+}
+
+
+/* ===========================
+   MATERIAS
+=========================== */
+.ramo {
+    background:white;
+    border:
+        1px solid #bdeef1;
+    border-radius:12px;
+    padding:10px;
+    margin-bottom:10px;
+    text-align:center;
+    font-size:.86rem;
+    font-weight:700;
+    cursor:pointer;
+    user-select:none;
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.08);
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        background .3s;
+
+
+}
+
+.ramo:hover {
+    transform:
+        translateY(-3px);
+    box-shadow:
+        0 10px 20px rgba(0,0,0,.12);
+}
+
+
+/* ==========================
+   BLOQUEADA
+=========================== */
+.ramo.bloqueado {
+    background:#f4f7f8;
+    color:#9aa5a7;
+    border:
+        1px dashed #c5d1d3;
+    cursor:not-allowed;
+    box-shadow:none;
+}
+
+.ramo.bloqueado:hover {
+    transform:none;
+}
+
+
+/* ===========================
+   APROBADA
+=========================== */
+.ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #0dc2c9,
+            #10999e
+        );
+    color:white;
+    border:none;
+    box-shadow:
+        0 3px 8px rgba(0,90,90,.35);
+}
+
+
+/* ===========================
+   APROBADAS - MODO OSCURO
+=========================== */
+body.oscuro .ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #0b8f8f,
+            #075b60
+        );
+    color:white;
+    box-shadow:
+        0 5px 12px rgba(13,194,201,.25);
+}
+.ramo.aprobado::before {
+    content:"✔ ";
+}
+
+
+/* ===========================
+   POPUP
+=========================== */
+.overlay {
+    position:fixed;
+    inset:0;
+    background:
+        rgba(0,0,0,.45);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:3000;
+}
+
+.overlay.visible {
+    display:flex;
+}
+
+.popup {
+    position:relative;
+    background:
+        linear-gradient(
+            145deg,
+            #fff8d6,
+            #ffd54f
+        );
+    width:380px;
+    max-width:90%;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:
+        0 20px 60px rgba(255,193,7,.5);
+    border:3px solid #ffb300;
+    animation:
+        aparecer .5s ease,
+        flotando 2s ease-in-out infinite;
+}
+
+.popup h2 {
+    color:#8a5a00;
+    font-size:1.8rem;
+    margin-bottom:18px;
+}
+
+.popup p {
+    color:#6b4a00;
+    font-weight:600;
+}
+
+.cerrar {
+    position:absolute;
+    right:15px;
+    top:10px;
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+    color:#777;
+}
+
+@keyframes aparecer {
+    from {
+        transform:scale(.8);
+        opacity:0;
+    }
+    to {
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes flotando {
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+
+/* ===========================
+   CONFETI
+=========================== */
+.confeti {
+    position:fixed;
+    top:-40px;
+    z-index:1500;
+    animation:
+        caer linear forwards;
+    pointer-events:none;
+}
+
+@keyframes caer {
+    0%{
+        transform:
+            translateY(0)
+            rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+        opacity:0;
+    }
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width:700px){
+    body{
+        padding:15px;
+    }
+    .semestre{
+        min-width:210px;
+    }
+    .header h1{
+        font-size:1.8rem;
+    }
+}
+
+
+/* ===========================
+   BOTÓN RESET
+=========================== */
+.reset {
+    margin-top:15px;
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    background:#137c80;
+    color:white;
+    font-family:"Manrope", sans-serif;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.15);
+}
+
+.reset:hover {
+    background:#0dc2c9;
+    transform:translateY(-3px);
+}
+
+.reset:active {
+    transform:scale(.95);
+}
+
+
+/* ===========================
+   PROGRESO POR AÑO
+=========================== */
+.progreso-año {
+    margin-bottom:15px;
+}
+
+.barra-año {
+    height:7px;
+    background:#d8f4f5;
+    border-radius:20px;
+    overflow:hidden;
+
+}
+
+.barra-año-relleno {
+    height:100%;
+    width:0%;
+    background:
+        linear-gradient(
+            90deg,
+            #0dc2c9,
+            #19dad1
+        );
+    border-radius:20px;
+    transition:.5s;
+}
+
+.texto-año {
+    display:block;
+    text-align:right;
+    font-size:.75rem;
+    margin-top:4px;
+    color:#176d70;
+    font-weight:700;
+}
+
+
+/* ===========================
+   AÑO TERMINADO
+=========================== */
+.semestre.completo {
+    border:
+        2px solid #d6b84c;
+    box-shadow:
+        0 0 12px rgba(214,184,76,.25);
+}
+
+.semestre.completo .barra-año-relleno {
+    background:
+        linear-gradient(
+            90deg,
+            #ffd54f,
+            #ff9800
+        );
+}
+
+.estado-año {
+    margin-left:6px;
+    color:#ffb300;
+    font-size:1.1rem;
+}
+.confeti-año {
+    position:fixed;
+    z-index:2500;
+    font-size:20px;
+    animation:
+        subir-año 1.2s ease forwards;
+    pointer-events:none;
+}
+
+@keyframes subir-año {
+    0%{
+        transform:
+            translateY(0)
+            scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:
+            translateY(-100px)
+            scale(1.5);
+        opacity:0;
+    }
+
+}
+
+
+/* ===========================
+   MODO OSCURO
+=========================== */
+body.oscuro {
+    background:
+        linear-gradient(
+            180deg,
+            #071827,
+            #102f3d
+        );
+    color:#d8ffff;
+}
+
+/* HEADER */
+body.oscuro .header h1 {
+    color:#55e6eb;
+}
+body.oscuro .subtitulo {
+    color:#a5cfd2;
+}
+
+/* COLUMNAS */
+body.oscuro .semestre {
+    background:
+        rgba(9,45,45,.80);
+    border:
+        1px solid rgba(255,255,255,.15);
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.4);
+}
+
+body.oscuro .semestre h2 {
+    color:#63e7eb;
+}
+
+body.oscuro .semestre h3 {
+    color:#55d9de;
+}
+
+/* MATERIAS */
+body.oscuro .ramo {
+    background:#12383b;
+    color:#d9ffff;
+    border-color:#286b6d;
+}
+
+body.oscuro .ramo.bloqueado {
+    background:#25343b;
+    color:#83959a;
+    border-color:#53676c;
+}
+
+/* BARRAS */
+body.oscuro .barra,
+body.oscuro .barra-año {
+    background:#263f4c;
+}
+
+body.oscuro #texto-progreso,
+body.oscuro .texto-año {
+    color:#a9eff2;
+}
+
+/* BOTÓN */
+body.oscuro .reset {
+    background:#0dc2c9;
+    color:#00383a;
+}
+
+/* Barra completa - modo oscuro */
+body.oscuro #barra-progreso.completa {
+    background:
+        linear-gradient(
+            90deg,
+            #ffd54f,
+            #ff9800
+        );
+}
+
+
+/* ===========================
+   TOOLTIP CORRELATIVAS
+=========================== */
+#tooltip-correlativas {
+    position:fixed;
+    display:none;
+    width:250px;
+    background:white;
+    color:#00474a;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.18);
+    font-size:.85rem;
+    z-index:5000;
+    pointer-events:none;
+}
+
+#tooltip-correlativas.visible {
+    display:block;
+}
+
+#tooltip-correlativas h4 {
+    margin-bottom:10px;
+    color:#137c80;
+}
+
+#tooltip-correlativas p {
+    margin:5px 0;
+}
+
+/* modo oscuro */
+body.oscuro #tooltip-correlativas {
+    background:#12383b;
+    color:#eaffff;
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.5);
+}
+
+body.oscuro #tooltip-correlativas h4 {
+    color:#55e6eb;
+}
+
+
+/* ===========================
+   CORRELATIVAS RESALTADAS
+=========================== */
+.ramo.correlativa-resaltada {
+    transform: translateY(-3px) scale(1.03);
+    border: 2px solid #19c7bc;
+    box-shadow:
+        0 0 10px rgba(25,199,188,.45);
+    position: relative;
+    z-index: 10;
+}
+
+/* Modo oscuro */
+body.oscuro .ramo.correlativa-resaltada {
+    border: 2px solid #159b91;
+    box-shadow:
+        0 0 7px rgba(21,155,145,.30);
+}
+
+.ramo.materia-desbloqueada-resaltada {
+    transform: translateY(-3px) scale(1.03);
+    border: 2px solid #9b7ede;
+    box-shadow:
+        0 0 10px rgba(155,126,222,.40);
+    position:relative;
+    z-index:10;
+}
+
+
+/* ===========================
+   RECURSOS
+=========================== */
+.recursos {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    margin: 35px auto 10px;
+    max-width: 850px;
+    padding: 0 10px;
+}
+
+.burbuja-recurso {
+    flex: 1;
+    min-height: 75px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    text-decoration: none;
+    color: #176d70;
+    background:
+        rgba(255,255,255,.55);
+    border:
+        1px solid rgba(255,255,255,.75);
+    border-radius: 22px;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 6px 18px rgba(0,0,0,.07);
+    font-size: .82rem;
+    font-weight: 800;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.icono-recurso {
+    font-size: 1.2rem;
+}
+
+.burbuja-recurso:hover {
+    transform:
+        translateY(-4px);
+    background:
+        rgba(255,255,255,.8);
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.12);
+}
+
+.burbuja-recurso:active {
+    transform:
+        scale(.97);
+}
+
+
+/* ===========================
+   RECURSOS - MODO OSCURO
+=========================== */
+body.oscuro .burbuja-recurso {
+    background:
+        rgba(20,70,70,.55);
+    border:
+        1px solid rgba(50,130,125,.45);
+    color: #8ddbd5;
+    box-shadow:
+        0 6px 18px rgba(0,0,0,.18);
+}
+
+body.oscuro .burbuja-recurso:hover {
+    background:
+        rgba(25,85,83,.75);
+    box-shadow:
+        0 8px 22px rgba(0,0,0,.25);
+}
+
+
+/* ===========================
+   CELULAR
+=========================== */
+@media(max-width:700px){
+    .recursos {
+        gap: 10px;
+        margin-top: 28px;
+        padding: 0 5px;
+    }
+    .burbuja-recurso {
+        min-height: 68px;
+        padding: 10px 7px;
+        border-radius: 18px;
+        flex-direction: column;
+        gap: 5px;
+        font-size: .72rem;
+    }
+    .icono-recurso {
+        font-size: 1.15rem;
+    }
+}
+body.oscuro .ramo.materia-desbloqueada-resaltada {
+    border:2px solid #8065b8;
+    box-shadow:
+        0 0 7px rgba(128,101,184,.25);
+}
+
+
+/* ===========================
+   BUSCADOR DE MATERIAS
+=========================== */
+.buscador-contenedor {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    margin-bottom: 22px;
+    z-index: 100;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background:
+        rgba(255,255,255,.6);
+    border:
+        1px solid rgba(255,255,255,.8);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.07);
+}
+
+.icono-busqueda {
+    font-size: 1.15rem;
+    color: #137c80;
+}
+
+#busqueda-materia {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #00474a;
+    font-family: "Manrope", sans-serif;
+    font-size: .85rem;
+}
+
+#busqueda-materia::placeholder {
+    color: #6d9698;
+}
+
+.resultados-busqueda {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 100%;
+    display: none;
+    background: rgba(255,255,255,.95);
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.12);
+    backdrop-filter: blur(10px);
+}
+
+.resultados-busqueda.visible {
+    display: block;
+}
+
+.resultado-materia {
+    padding: 10px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #176d70;
+    transition: .2s;
+}
+
+.resultado-materia:hover {
+    background: #dff7f7;
+}
+
+.sin-resultados {
+    padding: 10px 12px;
+    font-size: .8rem;
+    color: #819395;
+}
+
+
+/* ===========================
+   VENTANA DE MATERIA
+=========================== */
+.info-materia {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.35);
+}
+
+.info-materia.visible {
+    display: flex;
+}
+
+.info-materia-caja {
+    width: 360px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 24px;
+    background: white;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.2);
+    text-align: center;
+}
+
+.info-materia-caja h2 {
+    color: #137c80;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.enlaces-materia {
+    display: flex;
+    gap: 10px;
+}
+
+.enlace-materia {
+    flex: 1;
+    padding: 11px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 800;
+    color: white;
+    background: #137c80;
+    transition: .2s;
+}
+
+.enlace-materia:hover {
+    transform: translateY(-2px);
+    background: #0dc2c9;
+}
+
+.cerrar-info-materia {
+    margin-top: 15px;
+    border: none;
+    background: none;
+    color: #819395;
+    cursor: pointer;
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+}
+
+
+/* ===========================
+   MODO OSCURO
+=========================== */
+body.oscuro .buscador {
+    background: rgba(20,70,70,.6);
+    border-color: rgba(50,130,125,.45);
+}
+
+body.oscuro #busqueda-materia {
+    color: #d5eeee;
+}
+
+body.oscuro #busqueda-materia::placeholder {
+    color: #8bb8b8;
+}
+
+body.oscuro .resultados-busqueda {
+    background: rgba(25,55,55,.97);
+}
+
+body.oscuro .resultado-materia {
+    color: #8ddbd5;
+}
+
+body.oscuro .resultado-materia:hover {
+    background: rgba(30,100,95,.5);
+}
+
+body.oscuro .info-materia-caja {
+    background: #173b3b;
+}
+
+body.oscuro .info-materia-caja h2 {
+    color: #8ddbd5;
+}
+
+
+/* ===========================
+   CELULAR
+=========================== */
+@media(max-width:700px){
+    .buscador-contenedor {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+    .buscador {
+        min-height: 48px;
+    }
+    .info-materia-caja {
+        width: 90%;
+    }
+    .enlaces-materia {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ===========================
+   ENLACE NO DISPONIBLE
+=========================== */
+.enlace-materia.desactivado {
+    background: #d5dddd;
+    color: #8a9999;
+    cursor: not-allowed;
+    opacity: .65;
+    pointer-events: none;
+}
+
+body.oscuro .enlace-materia.desactivado {
+    background: #294545;
+    color: #6f8b8b;
+    opacity: .6;
+}
+
+
+/* ===========================
+   ENLACES OFICIALES
+=========================== */
+.enlaces-oficiales {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto 10px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background:
+        rgba(19,124,128,.08);
+    border:
+        1px solid rgba(19,124,128,.15);
+    border-radius: 15px;
+    clear: both;
+}
+
+/* Links */
+.enlaces-oficiales a {
+    color: #176d70;
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.enlaces-oficiales a:hover {
+    color: #0b999d;
+    transform: translateY(-1px);
+}
+
+.separador-oficial {
+    color: #8bbabb;
+    font-size: .8rem;
+}
+
+
+/* ===========================
+   MODO OSCURO
+=========================== */
+body.oscuro .enlaces-oficiales {
+    background:
+        rgba(30,95,90,.18);
+    border-color:
+        rgba(80,150,145,.2);
+}
+
+body.oscuro .enlaces-oficiales a {
+    color: #8ddbd5;
+}
+
+body.oscuro .enlaces-oficiales a:hover {
+    color: #b1ebe6;
+}
+
+body.oscuro .separador-oficial {
+    color: #527d7c;
+}
+
+/* ===========================
+   CELULAR
+=========================== */
+@media(max-width:700px){
+    .enlaces-oficiales {
+        margin-top: 30px;
+        padding: 12px 8px;
+        gap: 8px;
+    }
+    .enlaces-oficiales a {
+        font-size: .68rem;
+        text-align: center;
+    }
+    .separador-oficial {
+        font-size: .65rem;
+    }
+}
+
+
+/* ===========================
+   RECURSOS
+=========================== */
+.recursos {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* ===========================
+   RECURSOS PRINCIPALES
+=========================== */
+.recursos .enlaces {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* ===========================
+   ENLACES OFICIALES
+=========================== */
+.enlaces-oficiales {
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto 10px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background:
+        rgba(19,124,128,.08);
+    border:
+        1px solid rgba(19,124,128,.15);
+    border-radius: 15px;
+}
+
+.enlaces-oficiales a {
+    color: #176d70;
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.enlaces-oficiales a:hover {
+    color: #0b999d;
+    transform: translateY(-1px);
+}
+
+.separador-oficial {
+    color: #8bbabb;
+    font-size: .8rem;
+}
+
+
+/* ===========================
+   MODO OSCURO
+=========================== */
+body.oscuro .enlaces-oficiales {
+    background:
+        rgba(30,95,90,.18);
+    border-color:
+        rgba(80,150,145,.2);
+}
+
+body.oscuro .enlaces-oficiales a {
+    color: #8ddbd5;
+}
+
+body.oscuro .enlaces-oficiales a:hover {
+    color: #b1ebe6;
+}
+
+body.oscuro .separador-oficial {
+    color: #527d7c;
+}
+
+
+/* ===========================
+   CELULAR
+=========================== */
+@media(max-width:700px){
+    .recursos .enlaces {
+        gap: 10px;
+    }
+
+    .enlaces-oficiales {
+        margin-top: 28px;
+        padding: 12px 8px;
+        gap: 8px;
+    }
+
+    .enlaces-oficiales a {
+        font-size: .68rem;
+        text-align: center;
+    }
+
+    .separador-oficial {
+        font-size: .65rem;
+    }
+}
+
+/* ===========================
+   ANIMACIÓN DESBLOQUEO
+=========================== */
+@keyframes desbloqueada {
+    0%{
+        transform: scale(0.9);
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+    40%{
+        transform: scale(1.08);
+        box-shadow: 0 0 18px rgba(13,194,201,.45);
+    }
+    100%{
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+}
+.ramo.desbloqueada{
+    animation: desbloqueada .55s ease;
+}
+
+/* ===========================
+   SELECTOR FINALES / CURSADAS
+=========================== */
+
+.selector-modo {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 15px;
+
+    background: rgba(255,255,255,.45);
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 25px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,.08);
+
+    transition: .3s;
+}
+
+.modo-label {
+    font-family: "Manrope", sans-serif;
+    font-size: .85rem;
+    font-weight: 800;
+
+    color: #a0abad;
+
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+
+/* ===========================
+   SWITCH
+=========================== */
+
+.switch {
+    position: relative;
+
+    width: 64px;
+    height: 34px;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+
+    cursor: pointer;
+
+    /* FINAL = VERDE */
+    background:
+        linear-gradient(
+            135deg,
+            #0dc2c9,
+            #19dad1
+        );
+
+    border-radius: 40px;
+
+    transition:
+        background .35s ease,
+        box-shadow .35s ease;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,.15),
+        0 4px 10px rgba(13,194,201,.25);
+}
+
+.slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 26px;
+    height: 26px;
+
+    left: 4px;
+    top: 4px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    transition:
+        transform .35s cubic-bezier(.4,0,.2,1),
+        box-shadow .3s ease;
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,.22);
+}
+
+
+/* ===========================
+   CURSADAS ACTIVADO
+=========================== */
+
+.switch input:checked + .slider {
+    background:
+        linear-gradient(
+            135deg,
+            #8d82c7,
+            #7466b5
+        );
+
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,.15),
+        0 4px 10px rgba(116,102,181,.30);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(30px);
+}
+
+
+/* ===========================
+   TEXTO ACTIVO
+=========================== */
+
+/* Finales activo */
+.selector-modo .modo-label:first-child {
+    color: #137c80;
+    transform: scale(1.05);
+}
+
+/* Cursadas inactivo */
+.selector-modo .modo-label:last-child {
+    color: #9aa5a7;
+    transform: scale(1);
+}
+
+
+/* Cursadas activo */
+body.modo-cursadas .selector-modo .modo-label:first-child {
+    color: #9aa5a7;
+    transform: scale(1);
+}
+
+body.modo-cursadas .selector-modo .modo-label:last-child {
+    color: #7466b5;
+    transform: scale(1.05);
+}
+
+
+/* ===========================
+   MODO OSCURO
+=========================== */
+
+body.oscuro .selector-modo {
+    background: rgba(15,55,60,.65);
+    border-color: rgba(255,255,255,.12);
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.3);
+}
+
+body.oscuro .selector-modo .modo-label:first-child {
+    color: #63e7eb;
+}
+
+body.oscuro .selector-modo .modo-label:last-child {
+    color: #718589;
+}
+
+body.oscuro.modo-cursadas .selector-modo .modo-label:first-child {
+    color: #718589;
+}
+
+body.oscuro.modo-cursadas .selector-modo .modo-label:last-child {
+    color: #a895e0;
+}
+
+
+/* ===========================
+   CELULAR
+=========================== */
+
+@media(max-width:700px){
+
+    .selector-modo {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: fit-content;
+
+        margin:
+            0 0 15px auto;
+
+        padding: 8px 12px;
+
+        gap: 9px;
+    }
+
+    .modo-label {
+        font-size: .75rem;
+    }
+
+    .switch {
+        width: 58px;
+        height: 31px;
+    }
+
+    .slider::before {
+        width: 23px;
+        height: 23px;
+
+        left: 4px;
+        top: 4px;
+    }
+
+    .switch input:checked + .slider::before {
+        transform: translateX(27px);
+    }
+}
+
+/* ===========================
+   MODO CURSADAS
+=========================== */
+
+body.modo-cursadas #barra-progreso {
+    background:
+        linear-gradient(
+            90deg,
+            #8d82c7,
+            #7466b5
+        );
+}
+
+body.modo-cursadas .barra-año-relleno {
+    background:
+        linear-gradient(
+            90deg,
+            #8d82c7,
+            #7466b5
+        );
+}
+
+body.modo-cursadas .ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #8d82c7,
+            #7466b5
+        );
+}
+
+body.modo-cursadas .ramo.aprobado::before {
+    content: "✓ ";
+}
+
+body.modo-cursadas .selector-modo .modo-label:last-child {
+    color: #7466b5;
+}
+
+
+/* ===========================
+   MODO CURSADAS + OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .slider {
+    background: #806fbd !important;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,.25),
+        0 0 10px rgba(128,111,189,.30) !important;
+}
+
+body.oscuro.modo-cursadas .switch input:checked + .slider {
+    background: #806fbd !important;
+}
+
+body.oscuro.modo-cursadas .ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #806fbd,
+            #62549d
+        );
+}
+
+body.oscuro.modo-cursadas #barra-progreso {
+    background:
+        linear-gradient(
+            90deg,
+            #806fbd,
+            #62549d
+        );
+}
+
+body.oscuro.modo-cursadas .barra-año-relleno {
+    background:
+        linear-gradient(
+            90deg,
+            #806fbd,
+            #62549d
+        );
+}
+
+body.oscuro.modo-cursadas .modo-label {
+    color: #a9cfd1;
+}
+
+body.oscuro.modo-cursadas .selector-modo .modo-label:last-child {
+    color: #a895e0;
+}
+
+
+/* ===========================
+   CELULAR
+=========================== */
+
+@media(max-width:700px){
+
+    .selector-modo {
+        margin-bottom: 12px;
+    }
+
+    .modo-label {
+        font-size: .72rem;
+    }
+
+}
+
+/* =====================================================
+   TEMA COMPLETO - MODO CURSADAS
+===================================================== */
+
+body.modo-cursadas {
+    background:
+        linear-gradient(
+            180deg,
+            #ddd6f3 0%,
+            #eee9fa 45%,
+            #f7f4fd 100%
+        );
+
+    color: #493b68;
+
+    transition:
+        background .5s ease,
+        color .5s ease;
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+
+body.modo-cursadas .header h1 {
+    color: #6652a3;
+}
+
+body.modo-cursadas .subtitulo {
+    color: #786b96;
+}
+
+
+/* ===========================
+   BUSCADOR
+=========================== */
+
+body.modo-cursadas #buscador {
+    background: rgba(255,255,255,.72);
+
+    border-color: #cfc3ea;
+
+    color: #4f416c;
+
+    box-shadow:
+        0 5px 18px rgba(100,75,150,.10);
+}
+
+body.modo-cursadas #buscador::placeholder {
+    color: #9b90ad;
+}
+
+
+/* ===========================
+   COLUMNAS / SEMESTRES
+=========================== */
+
+body.modo-cursadas .semestre {
+    background:
+        rgba(255,255,255,.55);
+
+    border-color:
+        rgba(137,113,190,.28);
+
+    box-shadow:
+        0 8px 25px rgba(91,69,140,.12);
+}
+
+body.modo-cursadas .semestre h2 {
+    color: #6652a3;
+}
+
+body.modo-cursadas .semestre h3 {
+    color: #806bb5;
+}
+
+
+/* ===========================
+   MATERIAS
+=========================== */
+
+body.modo-cursadas .ramo {
+    background: #fff;
+
+    color: #4d4164;
+
+    border-color: #ddd5ee;
+
+    box-shadow:
+        0 3px 10px rgba(91,69,140,.06);
+}
+
+body.modo-cursadas .ramo:hover {
+    border-color: #b9a8d9;
+
+    box-shadow:
+        0 6px 16px rgba(91,69,140,.12);
+}
+
+
+/* ===========================
+   MATERIAS BLOQUEADAS
+=========================== */
+
+body.modo-cursadas .ramo.bloqueado {
+    background: #eeeaf5;
+
+    color: #9a91a7;
+
+    border-color: #d1c9df;
+}
+
+
+/* ===========================
+   MATERIAS APROBADAS
+=========================== */
+
+body.modo-cursadas .ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #9b89d0,
+            #7762b1
+        );
+
+    color: white;
+
+    border-color: #715ca9;
+
+    box-shadow:
+        0 5px 15px rgba(119,98,177,.25);
+}
+
+
+/* ===========================
+   BARRAS
+=========================== */
+
+body.modo-cursadas .barra,
+body.modo-cursadas .barra-año {
+    background:
+        rgba(255,255,255,.65);
+}
+
+body.modo-cursadas #barra-progreso {
+    background:
+        linear-gradient(
+            90deg,
+            #9b89d0,
+            #7058ad
+        );
+}
+
+body.modo-cursadas .barra-año-relleno {
+    background:
+        linear-gradient(
+            90deg,
+            #9b89d0,
+            #7058ad
+        );
+}
+
+body.modo-cursadas #texto-progreso,
+body.modo-cursadas .texto-año {
+    color: #6b579a;
+}
+
+
+/* ===========================
+   BOTÓN RESET
+=========================== */
+
+body.modo-cursadas .reset {
+    background:
+        linear-gradient(
+            135deg,
+            #806bb5,
+            #66509d
+        );
+
+    color: white;
+}
+
+body.modo-cursadas .reset:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #927dcc,
+            #735db0
+        );
+}
+
+
+/* ===========================
+   RECURSOS
+=========================== */
+
+body.modo-cursadas .burbuja-recurso {
+    background:
+        rgba(221,211,242,.75);
+
+    border-color:
+        rgba(126,101,177,.30);
+
+    color: #705a9d;
+}
+
+
+/* ===========================
+   CORRELATIVAS
+=========================== */
+
+body.modo-cursadas .ramo.correlativa-resaltada {
+    border-color: #806bb5;
+
+    box-shadow:
+        0 0 9px rgba(128,107,181,.30);
+}
+
+
+/* ===========================
+   TOOLTIP
+=========================== */
+
+body.modo-cursadas #tooltip-correlativas {
+    background: #eee9f7;
+
+    color: #4f4268;
+
+    box-shadow:
+        0 8px 20px rgba(76,57,112,.20);
+}
+
+body.modo-cursadas #tooltip-correlativas h4 {
+    color: #7059a5;
+}
+
+
+/* =====================================================
+   MODO CURSADAS + OSCURO
+===================================================== */
+
+body.oscuro.modo-cursadas {
+    background:
+        linear-gradient(
+            180deg,
+            #171329 0%,
+            #211a38 45%,
+            #292043 100%
+        );
+
+    color: #eee9ff;
+}
+
+
+/* ===========================
+   HEADER OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .header h1 {
+    color: #c5b7f0;
+}
+
+body.oscuro.modo-cursadas .subtitulo {
+    color: #aaa0c8;
+}
+
+
+/* ===========================
+   BUSCADOR OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas #buscador {
+    background:
+        rgba(38,31,62,.82);
+
+    border-color:
+        #514570;
+
+    color: #eee9ff;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.25);
+}
+
+body.oscuro.modo-cursadas #buscador::placeholder {
+    color: #89819f;
+}
+
+
+/* ===========================
+   COLUMNAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .semestre {
+    background:
+        rgba(39,31,62,.82);
+
+    border-color:
+        rgba(177,157,226,.20);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.30);
+}
+
+body.oscuro.modo-cursadas .semestre h2 {
+    color: #c2b2ed;
+}
+
+body.oscuro.modo-cursadas .semestre h3 {
+    color: #a997d7;
+}
+
+
+/* ===========================
+   MATERIAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .ramo {
+    background: #302746;
+
+    color: #eee9ff;
+
+    border-color: #4e4267;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.15);
+}
+
+body.oscuro.modo-cursadas .ramo:hover {
+    border-color: #76659b;
+
+    box-shadow:
+        0 6px 16px rgba(0,0,0,.25);
+}
+
+
+/* ===========================
+   BLOQUEADAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .ramo.bloqueado {
+    background: #282331;
+
+    color: #777083;
+
+    border-color: #413a4b;
+}
+
+
+/* ===========================
+   APROBADAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .ramo.aprobado {
+    background:
+        linear-gradient(
+            135deg,
+            #806fbd,
+            #62549d
+        );
+
+    color: white;
+
+    border-color: #7664ad;
+
+    box-shadow:
+        0 5px 15px rgba(101,83,157,.30);
+}
+
+
+/* ===========================
+   BARRAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .barra,
+body.oscuro.modo-cursadas .barra-año {
+    background: #332b45;
+}
+
+body.oscuro.modo-cursadas #barra-progreso {
+    background:
+        linear-gradient(
+            90deg,
+            #9a86d1,
+            #7058ad
+        );
+}
+
+body.oscuro.modo-cursadas .barra-año-relleno {
+    background:
+        linear-gradient(
+            90deg,
+            #9a86d1,
+            #7058ad
+        );
+}
+
+body.oscuro.modo-cursadas #texto-progreso,
+body.oscuro.modo-cursadas .texto-año {
+    color: #c1b5df;
+}
+
+
+/* ===========================
+   RESET OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .reset {
+    background:
+        linear-gradient(
+            135deg,
+            #806fbd,
+            #62549d
+        );
+
+    color: white;
+}
+
+body.oscuro.modo-cursadas .reset:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #917dcc,
+            #7160ad
+        );
+}
+
+
+/* ===========================
+   RECURSOS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .burbuja-recurso {
+    background:
+        rgba(67,55,91,.65);
+
+    border-color:
+        rgba(145,124,190,.35);
+
+    color: #b9abe0;
+}
+
+
+/* ===========================
+   CORRELATIVAS OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas .ramo.correlativa-resaltada {
+    border-color: #9885d0;
+
+    box-shadow:
+        0 0 9px rgba(152,133,208,.35);
+}
+
+
+/* ===========================
+   TOOLTIP OSCURO
+=========================== */
+
+body.oscuro.modo-cursadas #tooltip-correlativas {
+    background: #302746;
+
+    color: #eee9ff;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.45);
+}
+
+body.oscuro.modo-cursadas #tooltip-correlativas h4 {
+    color: #c1b1ed;
+}
+
+/* ===========================
+   RESET - MODO CURSADAS
+=========================== */
+
+body.modo-cursadas .ramo:not(.aprobado) {
+    background: #fff;
+    color: #4d4164;
+    border-color: #ddd5ee;
+}
+
+body.modo-cursadas .ramo.bloqueado:not(.aprobado) {
+    background: #eeeaf5;
+    color: #9a91a7;
+    border-color: #d1c9df;
+}
+
+/* Inglés es libre: no aparece en Cursadas */
+body.modo-cursadas #ingles {
+    display: none;
+}
+/* ===========================
+   INGLÉS LIBRE
+=========================== */
+
+/* En Cursadas desaparece todo el bloque Libre */
+body.modo-cursadas .libre-ingles {
+    display: none;
+}
+/* =========================================
+   SIU · MOODLE · FACULTAD · PLAN
+   MODO CURSADAS
+========================================= */
+
+body.modo-cursadas .enlaces-oficiales {
+    background: rgba(220, 211, 242, .75) !important;
+    border-color: rgba(126, 103, 176, .30) !important;
+}
+
+body.modo-cursadas .enlaces-oficiales a {
+    color: #7059a3 !important;
+}
+
+body.modo-cursadas .enlaces-oficiales a:hover {
+    color: #513d82 !important;
+}
+
+body.modo-cursadas .enlaces-oficiales .separador-oficial {
+    color: #a394c0 !important;
+}
+
+
+/* =========================================
+   CURSADAS + MODO OSCURO
+========================================= */
+
+body.oscuro.modo-cursadas .enlaces-oficiales {
+    background: rgba(55, 44, 78, .80) !important;
+    border-color: rgba(145, 124, 190, .30) !important;
+}
+
+body.oscuro.modo-cursadas .enlaces-oficiales a {
+    color: #c0b1e5 !important;
+}
+
+body.oscuro.modo-cursadas .enlaces-oficiales a:hover {
+    color: #ddd3f4 !important;
+}
+
+body.oscuro.modo-cursadas .enlaces-oficiales .separador-oficial {
+    color: #75678f !important;
+}
+
+/* =========================================
+   CURSADAS + OSCURO
+   BUSCADOR
+========================================= */
+
+body.oscuro.modo-cursadas .buscador {
+    background: #302746 !important;
+    border-color: #5a4b76 !important;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.30) !important;
+}
+
+body.oscuro.modo-cursadas .icono-busqueda {
+    color: #a895df !important;
+}
+
+body.oscuro.modo-cursadas #busqueda-materia {
+    color: #eee9ff !important;
+}
+
+body.oscuro.modo-cursadas #busqueda-materia::placeholder {
+    color: #9186a8 !important;
+}
+
+
+/* =========================================
+   CURSADAS + OSCURO
+   SWITCH
+========================================= */
+
+/* Fondo del switch */
+body.oscuro.modo-cursadas .slider {
+    background: #403653 !important;
+}
+
+/* Switch prendido = violeta */
+body.oscuro.modo-cursadas
+.switch input:checked + .slider {
+    background:
+        linear-gradient(
+            135deg,
+            #9b89d0,
+            #7058ad
+        ) !important;
+}
+
+
+/* =========================================
+   TEXTO DEL SWITCH
+========================================= */
+
+body.oscuro.modo-cursadas
+.selector-modo .modo-label:first-child {
+    color: #777087 !important;
+}
+
+body.oscuro.modo-cursadas
+.selector-modo .modo-label:last-child {
+    color: #c0b2e5 !important;
+}
+
+
+/* SWITCH VIOLETA - OSCURO + CURSADAS */
+body.oscuro.modo-cursadas .slider {
+    background: #806fbd !important;
+}
+
+body.oscuro.modo-cursadas .slider::before {
+    background: #ffffff !important;
+}
+
+/* =========================================
+   SELECTOR — OSCURO + CURSADAS
+========================================= */
+
+body.oscuro.modo-cursadas .selector-modo {
+    background: #302746 !important;
+    border-color: #5a4b76 !important;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.35) !important;
+}
+
+body.oscuro.modo-cursadas .selector-modo .slider {
+    background: #806fbd !important;
+}
+
+body.oscuro.modo-cursadas .selector-modo {
+    background: #302746 !important;
+}
+
+/* =========================================
+   MATERIAS — CURSADAS + OSCURO
+========================================= */
+
+body.oscuro.modo-cursadas .ramo {
+    background: #302942 !important;
+    color: #eee9ff !important;
+    border-color: #514668 !important;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.18);
+}
+
+body.oscuro.modo-cursadas .ramo:hover {
+    background: #382f4d !important;
+    border-color: #6b5a89 !important;
+}
+
+/* =========================================
+   MATERIAS SELECCIONADAS — CURSADAS + OSCURO
+========================================= */
+
+body.oscuro.modo-cursadas .ramo.aprobado {
+    background: linear-gradient(
+        135deg,
+        #806fbd,
+        #62509b
+    ) !important;
+
+    color: #ffffff !important;
+
+    border-color: #9380d0 !important;
+
+    box-shadow:
+        0 4px 14px rgba(128,111,189,.30) !important;
+}
+
+
+/* =========================================
+   ANIMACIÓN DE DESBLOQUEO — CURSADAS
+   VIOLETA EN MODO CLARO Y OSCURO
+========================================= */
+
+@keyframes desbloqueada-cursadas {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+
+    40% {
+        transform: scale(1.08);
+        box-shadow: 0 0 18px rgba(155,137,208,.55);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(119,98,177,.12);
+    }
+}
+
+/* Modo cursadas — claro y oscuro */
+body.modo-cursadas .ramo.desbloqueada {
+    animation: desbloqueada-cursadas .55s ease;
+}
+
+/* Un poco más de intensidad en modo oscuro */
+body.oscuro.modo-cursadas .ramo.desbloqueada {
+    animation: desbloqueada-cursadas .55s ease;
+}
+
+
+/* =========================================
+   BUSCADOR — MODO CURSADAS
+   VIOLETA EN MODO CLARO
+========================================= */
+
+body.modo-cursadas .buscador {
+    background: rgba(255,255,255,.75) !important;
+    border: 1px solid #cfc3ea !important;
+
+    box-shadow:
+        0 5px 18px rgba(100,75,150,.12) !important;
+}
+
+body.modo-cursadas .icono-busqueda {
+    color: #806bb5 !important;
+}
+
+body.modo-cursadas #busqueda-materia {
+    color: #4f416c !important;
+}
+
+body.modo-cursadas #busqueda-materia::placeholder {
+    color: #9b90ad !important;
+}
+
+/* Resultados del buscador */
+body.modo-cursadas .resultados-busqueda {
+    background: rgba(255,255,255,.97) !important;
+    border: 1px solid #d8cdec;
+}
+
+body.modo-cursadas .resultado-materia {
+    color: #7059a3 !important;
+}
+
+body.modo-cursadas .resultado-materia:hover {
+    background: #eee9fa !important;
+}
+
+
+/* =========================================
+   BUSCADOR — CURSADAS + MODO OSCURO
+========================================= */
+
+body.oscuro.modo-cursadas .buscador {
+    background: #302746 !important;
+    border: 1px solid #5a4b76 !important;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.30) !important;
+}
+
+body.oscuro.modo-cursadas .icono-busqueda {
+    color: #b9a8e8 !important;
+}
+
+body.oscuro.modo-cursadas #busqueda-materia {
+    color: #eee9ff !important;
+}
+
+body.oscuro.modo-cursadas #busqueda-materia::placeholder {
+    color: #9186a8 !important;
+}
+
+/* Resultados del buscador */
+body.oscuro.modo-cursadas .resultados-busqueda {
+    background: #302746 !important;
+    border: 1px solid #5a4b76 !important;
+}
+
+body.oscuro.modo-cursadas .resultado-materia {
+    color: #c0b1e5 !important;
+}
+
+body.oscuro.modo-cursadas .resultado-materia:hover {
+    background: #44375e !important;
+}
+
+/* =========================================
+   AÑOS COMPLETOS — DORADO
+========================================= */
+
+/* FINALES — MODO OSCURO */
+body.oscuro:not(.modo-cursadas) .semestre.completo {
+    border: 2px solid #d6b84c !important;
+    box-shadow:
+        0 0 12px rgba(255, 193, 7, .30),
+        0 0 24px rgba(255, 213, 79, .15) !important;
+}
+
+body.oscuro:not(.modo-cursadas) .semestre.completo h2 .titulo-año,
+body.oscuro:not(.modo-cursadas) .semestre.completo .estado-año {
+    color: #ffd54f !important;
+}
+
+
+/* CURSADAS — MODO CLARO */
+body.modo-cursadas .semestre.completo {
+    border: 2px solid #d6b84c !important;
+    box-shadow:
+        0 0 12px rgba(214, 184, 76, .30),
+        0 0 22px rgba(255, 213, 79, .15) !important;
+}
+
+body.modo-cursadas .semestre.completo h2 .titulo-año,
+body.modo-cursadas .semestre.completo .estado-año {
+    color: #c18b16 !important;
+}
+
+
+/* CURSADAS — MODO OSCURO */
+body.oscuro.modo-cursadas .semestre.completo {
+    border: 2px solid #d6b84c !important;
+    box-shadow:
+        0 0 12px rgba(255, 193, 7, .30),
+        0 0 24px rgba(255, 213, 79, .15) !important;
+}
+
+body.oscuro.modo-cursadas .semestre.completo h2 .titulo-año,
+body.oscuro.modo-cursadas .semestre.completo .estado-año {
+    color: #ffd54f !important;
+}
+
+
+/* =========================================
+   PESTAÑA DEL CALENDARIO
+========================================= */
+
+.pestana-calendario {
+    position: fixed;
+    right: 0;
+    top: 200px;
+    z-index: 5000;
+
+    width: 58px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(19,124,128,.25);
+    border-right: none;
+    border-radius: 18px 0 0 18px;
+
+    background: rgba(255,255,255,.85);
+    color: #137c80;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.pestana-calendario:hover {
+    width: 68px;
+    background: white;
+}
+
+.pestana-calendario svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   PANEL DEL CALENDARIO
+========================================= */
+
+.panel-calendario {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 6000;
+
+    width: 390px;
+    max-width: 92vw;
+    height: 100vh;
+
+    padding: 28px;
+
+    background: #ffffff;
+    color: #00474a;
+
+    box-shadow: -10px 0 35px rgba(0,0,0,.15);
+
+    transform: translateX(105%);
+    visibility: hidden;
+
+    transition:
+        transform .35s ease,
+        visibility .35s;
+}
+
+.panel-calendario.visible {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+
+/* =========================================
+   CABECERA DEL CALENDARIO
+========================================= */
+
+.calendario-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 22px;
+    border-bottom: 1px solid #dceeee;
+}
+
+.calendario-etiqueta {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #819395;
+}
+
+.calendario-cabecera h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.25rem;
+    color: #137c80;
+}
+
+.cerrar-calendario {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #eaf7f7;
+    color: #137c80;
+
+    font-size: 25px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cerrar-calendario:hover {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   CONTENIDO INICIAL
+========================================= */
+
+.calendario-contenido {
+    padding-top: 25px;
+}
+
+.calendario-vacio {
+    margin-top: 35px;
+    padding: 30px 22px;
+
+    text-align: center;
+
+    background: #f2fafa;
+    border: 1px solid #dceeee;
+    border-radius: 22px;
+}
+
+.calendario-icono-grande {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+}
+
+.calendario-vacio h3 {
+    margin-bottom: 10px;
+    color: #137c80;
+}
+
+.calendario-vacio p {
+    color: #71898b;
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+.proximamente {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 7px 14px;
+
+    border-radius: 20px;
+    background: #dff3f3;
+    color: #137c80;
+
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   FONDO OSCURO DETRÁS DEL PANEL
+========================================= */
+
+.fondo-calendario {
+    position: fixed;
+    inset: 0;
+    z-index: 5500;
+
+    background: rgba(20,25,35,.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.fondo-calendario.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   CURSADAS — VIOLETA
+========================================= */
+
+body.modo-cursadas .pestana-calendario {
+    color: #7466b5;
+    border-color: rgba(116,102,181,.25);
+}
+
+body.modo-cursadas .calendario-cabecera h2 {
+    color: #6652a3;
+}
+
+body.modo-cursadas .cerrar-calendario {
+    background: #eee9fa;
+    color: #7466b5;
+}
+
+body.modo-cursadas .calendario-vacio {
+    background: #f7f4fd;
+    border-color: #e1d9f0;
+}
+
+body.modo-cursadas .calendario-vacio h3 {
+    color: #6652a3;
+}
+
+body.modo-cursadas .proximamente {
+    background: #e9e1f8;
+    color: #6652a3;
+}
+
+
+/* =========================================
+   MODO OSCURO — FINALES
+========================================= */
+
+body.oscuro .pestana-calendario {
+    background: #12383b;
+    color: #63e7eb;
+    border-color: #286b6d;
+    box-shadow: 0 5px 20px rgba(0,0,0,.35);
+}
+
+body.oscuro .panel-calendario {
+    background: #102f3d;
+    color: #d8ffff;
+}
+
+body.oscuro .calendario-cabecera {
+    border-color: rgba(255,255,255,.12);
+}
+
+body.oscuro .calendario-cabecera h2 {
+    color: #63e7eb;
+}
+
+body.oscuro .cerrar-calendario {
+    background: #1c4b50;
+    color: #63e7eb;
+}
+
+body.oscuro .calendario-vacio {
+    background: #173b43;
+    border-color: #28606a;
+}
+
+body.oscuro .calendario-vacio h3 {
+    color: #63e7eb;
+}
+
+body.oscuro .calendario-vacio p {
+    color: #a5cfd2;
+}
+
+body.oscuro .proximamente {
+    background: #214e54;
+    color: #8de5e7;
+}
+
+
+/* =========================================
+   MODO OSCURO — CURSADAS
+========================================= */
+
+body.oscuro.modo-cursadas .pestana-calendario {
+    background: #302746;
+    color: #c0b1e5;
+    border-color: #5a4b76;
+}
+
+body.oscuro.modo-cursadas .panel-calendario {
+    background: #211b30;
+    color: #eee9ff;
+}
+
+body.oscuro.modo-cursadas .calendario-cabecera {
+    border-color: rgba(192,177,229,.18);
+}
+
+body.oscuro.modo-cursadas .calendario-cabecera h2 {
+    color: #c0b1e5;
+}
+
+body.oscuro.modo-cursadas .cerrar-calendario {
+    background: #403653;
+    color: #c0b1e5;
+}
+
+body.oscuro.modo-cursadas .calendario-vacio {
+    background: #302746;
+    border-color: #514668;
+}
+
+body.oscuro.modo-cursadas .calendario-vacio h3 {
+    color: #c0b1e5;
+}
+
+body.oscuro.modo-cursadas .calendario-vacio p {
+    color: #b8accf;
+}
+
+body.oscuro.modo-cursadas .proximamente {
+    background: #44375e;
+    color: #d1c4f0;
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media(max-width:700px) {
+    .pestana-calendario {
+        top: 175px;
+        width: 48px;
+        height: 65px;
+    }
+
+    .pestana-calendario svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .panel-calendario {
+        padding: 22px;
+    }
+}
